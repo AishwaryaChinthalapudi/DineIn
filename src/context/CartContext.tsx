@@ -13,6 +13,7 @@ interface CartContextType {
     items: CartItem[];
     addToCart: (item: Omit<CartItem, 'quantity'>) => void;
     removeFromCart: (id: string) => void;
+    updateQuantity: (id: string, delta: number) => void;
     clearCart: () => void;
     totalItems: number;
     isCartOpen: boolean;
@@ -61,6 +62,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setItems(prevItems => prevItems.filter(item => item.id !== id));
     };
 
+    const updateQuantity = (id: string, delta: number) => {
+        setItems(prevItems => {
+            return prevItems.map(item => {
+                if (item.id === id) {
+                    const newQuantity = item.quantity + delta;
+                    return { ...item, quantity: newQuantity > 0 ? newQuantity : 0 };
+                }
+                return item;
+            }).filter(item => item.quantity > 0);
+        });
+    };
+
     const clearCart = () => {
         setItems([]);
     };
@@ -68,7 +81,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
     return (
-        <CartContext.Provider value={{ items, addToCart, removeFromCart, clearCart, totalItems, isCartOpen, setIsCartOpen }}>
+        <CartContext.Provider value={{ items, addToCart, removeFromCart, updateQuantity, clearCart, totalItems, isCartOpen, setIsCartOpen }}>
             {children}
         </CartContext.Provider>
     );

@@ -6,7 +6,7 @@ import { useCart } from "@/context/CartContext";
 import Image from "next/image";
 
 export default function CartDrawer() {
-    const { items, isCartOpen, setIsCartOpen, removeFromCart, addToCart } = useCart();
+    const { items, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity } = useCart();
 
     if (!isCartOpen) return null;
 
@@ -53,18 +53,24 @@ export default function CartDrawer() {
                                         <h3 className="font-medium leading-none">{item.title}</h3>
                                         <p className="text-sm text-primary font-medium">{item.price}</p>
                                     </div>
-                                    <div className="flex flex-col items-end gap-2">
+                                    <div className="flex items-center gap-3 bg-muted/20 rounded-md p-1">
                                         <Button
                                             variant="ghost"
                                             size="icon"
-                                            className="h-6 w-6 text-muted-foreground hover:text-destructive"
-                                            onClick={() => removeFromCart(item.id)}
+                                            className="h-6 w-6 hover:bg-white/10"
+                                            onClick={() => updateQuantity(item.id, -1)}
                                         >
-                                            <Trash2 className="w-4 h-4" />
+                                            <Minus className="h-3 w-3" />
                                         </Button>
-                                        <div className="flex items-center gap-2 bg-muted/20 rounded-md p-1">
-                                            <span className="text-sm font-medium w-6 text-center">{item.quantity}</span>
-                                        </div>
+                                        <span className="text-sm font-medium w-4 text-center">{item.quantity}</span>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="h-6 w-6 hover:bg-white/10"
+                                            onClick={() => updateQuantity(item.id, 1)}
+                                        >
+                                            <Plus className="h-3 w-3" />
+                                        </Button>
                                     </div>
                                 </div>
                             ))}

@@ -31,7 +31,7 @@ export default function Navbar() {
                             Menu
                         </Link>
                         <Link
-                            href="/#contact"
+                            href="/contact"
                             className="text-sm font-medium tracking-[0.2em] text-foreground/80 hover:text-primary transition-colors uppercase"
                         >
                             Contact
@@ -47,7 +47,7 @@ export default function Navbar() {
                         </Button>
 
                         <Button asChild className="bg-primary text-primary-foreground hover:bg-white/90 font-medium px-8 rounded-full h-10 shadow-lg shadow-primary/20 transition-all hover:scale-105">
-                            <Link href="/#reservations">
+                            <Link href="/reservations">
                                 Book a Table
                             </Link>
                         </Button>
@@ -100,7 +100,7 @@ export default function Navbar() {
                             Menu
                         </Link>
                         <Link
-                            href="/#contact"
+                            href="/contact"
                             className="block text-lg font-serif font-medium text-foreground hover:text-primary transition-colors text-center py-2 border-b border-border/20"
                             onClick={() => setIsOpen(false)}
                         >
@@ -113,7 +113,7 @@ export default function Navbar() {
                                 </Link>
                             </Button>
                             <Button asChild className="w-full bg-primary text-primary-foreground h-12">
-                                <Link href="/#reservations" onClick={() => setIsOpen(false)}>
+                                <Link href="/reservations" onClick={() => setIsOpen(false)}>
                                     Book a Table
                                 </Link>
                             </Button>

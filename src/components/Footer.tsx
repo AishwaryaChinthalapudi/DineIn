@@ -1,64 +1,49 @@
 import Link from "next/link";
-import { Facebook, Instagram, Twitter, MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function Footer() {
     return (
-        <footer className="bg-black text-white pt-20 pb-10 border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <footer className="relative bg-zinc-950 text-white pt-24 pb-12 overflow-hidden border-t border-white/5">
+            {/* Background Gradient Element */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
 
-                    {/* Brand Column */}
-                    <div className="space-y-6">
-                        <Link href="/" className="font-serif text-3xl text-primary font-bold tracking-wider block">
+            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col items-center text-center">
+                    {/* Brand Section */}
+                    <Link href="/" className="group mb-8">
+                        <h2 className="font-serif text-5xl text-white font-bold tracking-widest group-hover:text-primary transition-colors duration-500">
                             KIMURA
-                        </Link>
-                        <p className="text-gray-400 leading-relaxed">
-                            Experience the authentic taste of Japan in a modern, elegant setting. We bring tradition and innovation together.
-                        </p>
-                    </div>
+                        </h2>
+                    </Link>
 
-                    {/* Quick Links */}
-                    <div>
-                        <h4 className="text-lg font-serif mb-6 text-primary">Explore</h4>
-                        <ul className="space-y-4 text-gray-400">
-                            <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-                            <li><Link href="#menu" className="hover:text-white transition-colors">Menu</Link></li>
-                            <li><Link href="#reservations" className="hover:text-white transition-colors">Reservations</Link></li>
-                        </ul>
-                    </div>
+                    <p className="text-gray-400 leading-relaxed text-sm max-w-md mb-10 font-light">
+                        Experience the authentic taste of Japan in a modern, elegant setting. Where tradition meets culinary innovation.
+                    </p>
 
-                    {/* Contact Info */}
-                    <div>
-                        <h4 className="text-lg font-serif mb-6 text-primary">Contact</h4>
-                        <ul className="space-y-4 text-gray-400">
-                            <li className="flex items-start">
-                                <MapPin className="h-5 w-5 mr-3 text-primary shrink-0" />
-                                <span>1422 W TAYLOR ST # 1F <br />CHICAGO, IL 60607, United States</span>
-                            </li>
-                            <li className="flex items-center">
-                                <Phone className="h-5 w-5 mr-3 text-primary shrink-0" />
-                                <span>+1 312-846-6965</span>
-                            </li>
-                        </ul>
-                    </div>
+                    {/* Decorative Separator */}
+                    <div className="w-24 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent mb-12" />
 
-                    {/* Opening Hours */}
-                    <div>
-                        <h4 className="text-lg font-serif mb-6 text-primary">Hours</h4>
-                        <ul className="space-y-4 text-gray-400">
-                            <li className="flex justify-between">
-                                <span>Mon,Wed - Fri</span>
-                                <span>11:35 AM - 09:15 PM</span>
+                    {/* Explore Links */}
+                    <ul className="flex flex-wrap justify-center items-center gap-12 mb-8">
+                        {[
+                            { name: 'Home', href: '/' },
+                            { name: 'Menu', href: '/menu' },
+                            { name: 'Reservations', href: '/reservations' }
+                        ].map((link) => (
+                            <li key={link.name}>
+                                <Link
+                                    href={link.href}
+                                    className="relative text-sm font-medium tracking-[0.2em] uppercase text-gray-300 hover:text-white transition-colors py-2 group"
+                                >
+                                    {link.name}
+                                    <span className="absolute bottom-0 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
+                                </Link>
                             </li>
-                            <li className="flex justify-between">
-                                <span>Sat - Sun</span>
-                                <span>12:00 PM - 09:15 PM</span>
-                            </li>
-                        </ul>
-                    </div>
+                        ))}
+                    </ul>
                 </div>
 
-                <div className="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+                {/* Copyright */}
+                <div className="border-t border-white/5 pt-8 text-center text-gray-600 text-xs tracking-wider uppercase">
                     <p>© {new Date().getFullYear()} Kimura Sushi. All rights reserved.</p>
                 </div>
             </div>
