@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CalendarIcon, Loader2, CheckCircle2 } from "lucide-react";
 import { format } from "date-fns";
+import emailjs from '@emailjs/browser';
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,11 +40,56 @@ export default function ReservationSection() {
 
     const onSubmit = async (data: FormValues) => {
         setIsSubmitting(true);
-        // Simulate API call
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        console.log("Reservation Data:", data);
-        setIsSubmitting(false);
-        setIsSuccess(true);
+
+        const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '';
+        const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '';
+        const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '';
+
+        if (!serviceId || !templateId || !publicKey) {
+            console.error("EmailJS credentials missing");
+            alert("Reservation system is currently in demo mode. Please configure EmailJS keys.");
+            setIsSubmitting(false);
+            return;
+        }
+
+        try {
+            // Create a detailed message string that works with generic templates (like your portfolio one)
+            // This ensures all data is visible even if the template only has {{message}}
+            const detailedMessage = `
+NEW RESERVATION REQUEST
+----------------------
+Name:   ${data.name}
+Phone:  ${data.phone}
+Email:  ${data.email}
+Date:   ${format(data.date, 'PPP')}
+Time:   ${data.time}
+Guests: ${data.guests}
+            `.trim();
+
+            await emailjs.send(
+                serviceId,
+                templateId,
+                {
+                    from_name: data.name,
+                    from_email: data.email,
+                    // We still send individual fields in case a custom template uses them
+                    phone: data.phone,
+                    date: format(data.date, 'PPP'),
+                    time: data.time,
+                    guests: data.guests,
+                    // This creates a robust fallback
+                    message: detailedMessage
+                },
+                publicKey
+            );
+            console.log("Reservation Sent:", data);
+            setIsSuccess(true);
+        } catch (error) {
+            console.error("Failed to send reservation:", error);
+            alert("Failed to send reservation request. Please try again or call us.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (

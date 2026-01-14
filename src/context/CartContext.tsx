@@ -55,7 +55,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             }
             return [...prevItems, { ...newItem, quantity: 1 }];
         });
-        setIsCartOpen(true); // Open cart when item is added
+        // setIsCartOpen(true); // Removed auto-open behavior as per user request
     };
 
     const removeFromCart = (id: string) => {

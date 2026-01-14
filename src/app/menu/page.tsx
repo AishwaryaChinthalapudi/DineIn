@@ -57,16 +57,23 @@ export default function MenuPage() {
                                     {items.map((item) => (
                                         <div
                                             key={item.id}
-                                            className="group relative cursor-pointer hover:bg-zinc-800/50 p-4 -mx-4 rounded-lg transition-all duration-300"
-                                            onClick={() => addToCart({ id: item.id, title: item.title, price: item.price })}
+                                            className="group relative p-4 -mx-4 rounded-lg transition-all duration-300 hover:bg-zinc-800/50"
                                         >
                                             <div className="flex justify-between items-baseline gap-4 mb-2">
                                                 <h3 className="text-lg font-medium text-foreground group-hover:text-primary transition-colors duration-300 font-serif tracking-wide">{item.title}</h3>
                                                 <div className="relative min-w-[100px] text-right">
                                                     <span className="font-medium text-primary whitespace-nowrap text-lg transition-opacity duration-300 group-hover:opacity-0">{item.price}</span>
-                                                    <span className="absolute right-0 top-1/2 -translate-y-1/2 font-bold text-xs uppercase tracking-wider text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-                                                        + Add to Cart
-                                                    </span>
+                                                    <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                                        <button
+                                                            onClick={(e) => {
+                                                                e.stopPropagation();
+                                                                addToCart({ id: item.id, title: item.title, price: item.price });
+                                                            }}
+                                                            className="text-xs font-bold uppercase tracking-wider text-primary hover:text-white transition-colors whitespace-nowrap bg-primary/10 hover:bg-primary px-3 py-1.5 rounded-full"
+                                                        >
+                                                            + Add
+                                                        </button>
+                                                    </div>
                                                 </div>
                                             </div>
 

@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import { X, Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
 import Image from "next/image";
+import CheckoutModal from "./CheckoutModal";
 
 export default function CartDrawer() {
-    const { items, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity } = useCart();
+    const { items, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, clearCart } = useCart();
+    const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
     if (!isCartOpen) return null;
 
@@ -14,6 +17,12 @@ export default function CartDrawer() {
         const price = parseFloat(item.price.replace(/[^0-9.]/g, ''));
         return sum + (price * item.quantity);
     }, 0);
+
+    const handleSuccess = () => {
+        clearCart();
+        setIsCartOpen(false);
+        alert("Order placed successfully! We have received your order.");
+    };
 
     return (
         <div className="fixed inset-0 z-[100] flex justify-end">
@@ -85,12 +94,23 @@ export default function CartDrawer() {
                             <span>Total</span>
                             <span>${total.toFixed(2)}</span>
                         </div>
-                        <Button className="w-full h-12 text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90">
+                        <Button
+                            className="w-full h-12 text-base font-medium bg-primary text-primary-foreground hover:bg-primary/90"
+                            onClick={() => setIsCheckoutOpen(true)}
+                        >
                             Checkout
                         </Button>
                     </div>
                 )}
             </div>
+
+            <CheckoutModal
+                isOpen={isCheckoutOpen}
+                onClose={() => setIsCheckoutOpen(false)}
+                items={items}
+                total={total}
+                onSuccess={handleSuccess}
+            />
         </div>
     );
 }
